@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shanghai Wholesale — Mariscos, Carnes y Abarrotes al Mayoreo | Minnesota</title>
+<meta name="description" content="Distribuidora mayorista para restaurantes en Minnesota. Mariscos, carnes, frutas, verduras y abarrotes. Llámanos para ordenar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800;9..40,900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1a1a1a; --muted:#6b7280; --line:#e7e7e3;
+    --bg:#f4f4f1; --card:#ffffff;
+    --green:#4CAF50; --green-d:#388E3C; --green-bg:#eef7ee;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:'DM Sans',system-ui,-apple-system,sans-serif;
+    line-height:1.45; -webkit-font-smoothing:antialiased;
+    padding-bottom:84px; /* room for mobile call bar */
+  }
+  .wrap{max-width:1040px; margin:0 auto; padding:0 16px;}
+
+  /* ---------- Header ---------- */
+  header.hero{background:var(--card); border-bottom:1px solid var(--line);}
+  .hero-inner{padding:26px 16px 22px; text-align:center; max-width:1040px; margin:0 auto;}
+  .brand{font-weight:900; font-size:34px; letter-spacing:-0.5px; line-height:1; margin:0; display:inline-block;}
+  .brand .i-wrap{position:relative; display:inline-block;}
+  .brand .leaf{position:absolute; top:-9px; right:-3px; width:16px; height:16px;}
+  .brand-sub{font-weight:800; font-size:12px; letter-spacing:6px; text-transform:uppercase; margin:4px 0 0; color:var(--ink);}
+  .tagline{margin:14px 0 0; font-size:18px; font-weight:700;}
+  .tagline .accent{color:var(--green-d);}
+  .subtag{margin:4px 0 0; color:var(--muted); font-size:14px; font-weight:500;}
+  .hero-cta{margin:18px 0 2px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;}
+  .btn{display:inline-flex; align-items:center; gap:8px; text-decoration:none; font-weight:800;
+       padding:12px 20px; border-radius:999px; font-size:16px;}
+  .btn-call{background:var(--green); color:#fff;}
+  .btn-call:active{background:var(--green-d);}
+  .hours{margin-top:8px; font-size:13px; color:var(--muted);}
+
+  /* ---------- Value props band ---------- */
+  .props{background:var(--green-bg); border-bottom:1px solid var(--line);}
+  .props-inner{max-width:1040px; margin:0 auto; display:grid; grid-template-columns:repeat(2,1fr); gap:12px 16px; padding:16px;}
+  .prop{display:flex; gap:9px; align-items:flex-start; font-size:13px; color:#3a4a3a; line-height:1.3;}
+  .prop .pi{font-size:21px; line-height:1; flex:0 0 auto;}
+  .prop b{display:block; font-weight:800; font-size:14px; color:var(--ink); margin-bottom:1px;}
+  @media(min-width:760px){ .props-inner{grid-template-columns:repeat(4,1fr);} }
+
+  /* ---------- Category nav (sticky) ---------- */
+  nav.cats{position:sticky; top:0; z-index:20; background:rgba(244,244,241,.95);
+           backdrop-filter:blur(6px); border-bottom:1px solid var(--line);}
+  .cats-inner{display:flex; gap:8px; overflow-x:auto; padding:10px 16px; max-width:1040px; margin:0 auto;
+              -webkit-overflow-scrolling:touch; scrollbar-width:none;}
+  .cats-inner::-webkit-scrollbar{display:none;}
+  .chip{flex:0 0 auto; text-decoration:none; color:var(--ink); background:#fff; border:1px solid var(--line);
+        padding:8px 14px; border-radius:999px; font-weight:700; font-size:14px; white-space:nowrap;}
+  .chip:active{background:var(--green-bg); border-color:var(--green);}
+
+  /* ---------- Sections ---------- */
+  section.cat{padding:30px 0 6px;}
+  .cat-head{display:flex; align-items:center; gap:10px; margin:0 0 4px;}
+  .cat-head h2{font-size:24px; font-weight:900; margin:0;}
+  .cat-emoji{font-size:26px;}
+  .cat-note{color:var(--muted); font-size:13px; font-weight:600; margin:0 0 14px;}
+
+  .group{margin:18px 0 8px;}
+  .group h3{font-size:14px; font-weight:800; text-transform:uppercase; letter-spacing:1px;
+            color:var(--green-d); margin:0 0 10px; padding-bottom:6px; border-bottom:2px solid var(--green-bg);}
+  .gnote{background:#fff; border:1px dashed var(--green); border-radius:10px; padding:10px 13px;
+         font-size:13px; color:#3a4a3a; margin:0 0 12px; line-height:1.4;}
+  ul.items{list-style:none; margin:0; padding:0; display:grid; gap:8px;
+           grid-template-columns:repeat(auto-fill,minmax(240px,1fr));}
+  li.item{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 13px;}
+  li.item .es{font-weight:700; font-size:15px;}
+  li.item .en{color:var(--muted); font-size:12.5px; font-weight:500; margin-top:1px;}
+  li.item.star{border-color:#dfeede; background:linear-gradient(0deg,var(--green-bg),#fff);}
+  li.item .tag{display:inline-block; font-size:10px; font-weight:800; color:var(--green-d);
+               background:#fff; border:1px solid var(--green); border-radius:5px; padding:1px 5px; margin-left:6px; vertical-align:middle;}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--ink); color:#fff; margin-top:36px; padding:34px 16px 30px;}
+  .foot-inner{max-width:1040px; margin:0 auto; text-align:center;}
+  .foot-inner .brand{color:#fff;}
+  .foot-call{display:inline-flex; align-items:center; gap:8px; color:#fff; text-decoration:none;
+             font-size:26px; font-weight:900; margin:14px 0 6px;}
+  .foot-line{color:#cfcfcf; font-size:14px; margin:4px 0;}
+  .foot-note{color:#8a8a8a; font-size:12px; margin-top:18px;}
+
+  /* ---------- Mobile sticky call bar ---------- */
+  .callbar{position:fixed; left:0; right:0; bottom:0; z-index:50; padding:10px 14px;
+           background:#fff; border-top:1px solid var(--line); display:flex; gap:10px;
+           box-shadow:0 -4px 16px rgba(0,0,0,.06);}
+  .callbar a{flex:1; justify-content:center;}
+  @media(min-width:760px){
+    .callbar{display:none;}
+    body{padding-bottom:0;}
+    .brand{font-size:42px;}
+    .tagline{font-size:22px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="hero">
+  <div class="hero-inner">
+    <p class="brand">Shangha<span class="i-wrap">i<svg class="leaf" viewBox="0 0 32 32" fill="none"><path d="M16,2 C22,6 26,14 24,22 C22,18 18,14 16,12 C14,14 10,18 8,22 C6,14 10,6 16,2Z" fill="#4CAF50"/><path d="M16,5 L16,18" stroke="#388E3C" stroke-width="1" stroke-linecap="round" opacity=".5"/></svg></span></p>
+    <p class="brand-sub">Wholesale</p>
+    <p class="tagline">Mariscos, Carnes y Abarrotes <span class="accent">al Mayoreo</span></p>
+    <p class="subtag">Distribuidora para restaurantes en Minnesota · Hablamos español</p>
+    <div class="hero-cta">
+      <a class="btn btn-call" id="cta-call" href="#">📞 <span id="hero-phone"></span></a>
+    </div>
+    <p class="hours" style="font-weight:700;color:var(--ink);">Llámanos para ordenar — precios y disponibilidad por teléfono</p>
+    <p class="hours" id="hours"></p>
+    <p class="hours" id="hero-addr"></p>
+  </div>
+</header>
+
+<!-- ================= VALUE PROPS ================= -->
+<section class="props">
+  <div class="props-inner">
+    <div class="prop"><span class="pi">❄️</span><span><b>Siempre congelado</b>Mariscos y carnes congelados de primera calidad</span></div>
+    <div class="prop"><span class="pi">🔪</span><span><b>Cortes especiales</b>Special Cut a la medida de tu restaurante</span></div>
+    <div class="prop"><span class="pi">🚚</span><span><b>Entrega a domicilio</b>Servicio de reparto excelente y puntual</span></div>
+    <div class="prop"><span class="pi">💲</span><span><b>Mejor precio</b>Precios negociables — los más competitivos de EE.&nbsp;UU.</span></div>
+  </div>
+</section>
+
+<!-- ================= CATEGORY NAV ================= -->
+<nav class="cats">
+  <div class="cats-inner">
+    <a class="chip" href="#mariscos">🦐 Mariscos</a>
+    <a class="chip" href="#carnes">🥩 Carnes</a>
+    <a class="chip" href="#frutas">🥬 Frutas y Verduras</a>
+    <a class="chip" href="#abarrotes">🌽 Abarrotes</a>
+    <a class="chip" href="#congelados">❄️ Congelados</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- ===== MARISCOS ===== -->
+  <section class="cat" id="mariscos">
+    <div class="cat-head"><span class="cat-emoji">🦐</span><h2>Mariscos</h2></div>
+    <p class="cat-note">❄️ Todos nuestros mariscos son <strong>congelados</strong>, de primera calidad — camarón, pescado, pulpo, calamar, jaiba y más.</p>
+
+    <div class="group"><h3>Camarón</h3>
+      <p class="gnote">📏 <strong>Tallas disponibles</strong> (piezas por libra): <strong>10/20, 16/20, 21/25, 26/30, 31/40, 41/50, 51/60, 61/70, 71/90</strong> y más. Número más bajo = camarón más grande. Lo tenemos <strong>con cáscara o pelado, crudo o cocido</strong>.</p>
+      <ul class="items">
+        <li class="item star"><div class="es">Camarón blanco con cabeza (HOSO) <span class="tag">★</span></div><div class="en">White Shrimp Head-On Shell-On · tallas 10/20 – 60/70</div></li>
+        <li class="item star"><div class="es">Camarón blanco sin cabeza, con cáscara (HLSO) <span class="tag">★</span></div><div class="en">Headless Shell-On White Shrimp · tallas 16/20 – 61/70</div></li>
+        <li class="item star"><div class="es">Camarón E-Z pelar (cáscara fácil) <span class="tag">★</span></div><div class="en">EZ-Peel White Shrimp · tallas 16/20 – 31/40</div></li>
+        <li class="item star"><div class="es">Camarón pelado y desvenado, sin cola <span class="tag">★</span></div><div class="en">P&amp;D Tail-Off Shrimp · tallas 16/20 – 71/90</div></li>
+        <li class="item star"><div class="es">Camarón pelado y desvenado, con cola <span class="tag">★</span></div><div class="en">P&amp;D Tail-On Shrimp · tallas 16/20 – 26/30</div></li>
+        <li class="item"><div class="es">Camarón tigre (black tiger)</div><div class="en">Black Tiger Shrimp · tallas 5/7, 16/20, 21/25</div></li>
+        <li class="item star"><div class="es">Camarón cocido (listo para servir) <span class="tag">★</span></div><div class="en">Cooked Shrimp · tallas 31/40 – 150/250</div></li>
+        <li class="item"><div class="es">Camarón para coctel</div><div class="en">Cocktail Shrimp (cooked, tail-on)</div></li>
+        <li class="item"><div class="es">Camarón empanizado / mariposa</div><div class="en">Breaded / Butterfly Shrimp · 16/20, 21/25</div></li>
+        <li class="item"><div class="es">Camarón tempura</div><div class="en">Shrimp Tempura · 16/20, 21/25, 26/30</div></li>
+        <li class="item"><div class="es">Camarón popcorn / fantail</div><div class="en">Popcorn &amp; Fantail Shrimp</div></li>
+        <li class="item"><div class="es">Camarón de agua dulce con cabeza</div><div class="en">Freshwater Head-On Shrimp · talla 2/4</div></li>
+        <li class="item"><div class="es">Langostino spot prawn (entero)</div><div class="en">Whole Spot Prawns · 15/19</div></li>
+        <li class="item"><div class="es">Camarón ártico con cáscara</div><div class="en">Arctic Shell-On Prawns</div></li>
+      </ul>
+    </div>
+
+    <div class="group"><h3>Pescado</h3>
+      <p class="gnote">🐟 Lo manejamos <strong>entero (limpio y con escama) o en filete</strong>, congelado. Varias tallas disponibles.</p>
+      <ul class="items">
+        <li class="item star"><div class="es">Filete de tilapia (mojarra) <span class="tag">★</span></div><div class="en">Tilapia Fillets · 3-5oz, 5-7oz, 9-11oz</div></li>
+        <li class="item star"><div class="es">Tilapia / mojarra entera <span class="tag">★</span></div><div class="en">Whole Tilapia, gutted &amp; scaled · 550-750, 750+</div></li>
+        <li class="item star"><div class="es">Huachinango / pargo rojo entero <span class="tag">★</span></div><div class="en">Whole Red Snapper · 1-2 lb, 3-4 lb</div></li>
+        <li class="item star"><div class="es">Filete de basa / swai <span class="tag">★</span></div><div class="en">Basa / Swai Fillets · 7-9oz</div></li>
+        <li class="item star"><div class="es">Filete de bagre <span class="tag">★</span></div><div class="en">Catfish Fillets · 7-9oz</div></li>
+        <li class="item star"><div class="es">Corvina / berrugata (croaker) <span class="tag">★</span></div><div class="en">Yellow Croaker, whole · varias tallas</div></li>
+        <li class="item"><div class="es">Mero entero (grouper)</div><div class="en">Whole Grouper</div></li>
+        <li class="item"><div class="es">Pámpano dorado</div><div class="en">Golden Pompano · 600-800, 700-900</div></li>
+        <li class="item"><div class="es">Sierra / macarela</div><div class="en">Spanish Mackerel, whole · 2-4 lb</div></li>
+        <li class="item"><div class="es">Filete de salmón</div><div class="en">Salmon Fillet (skin-on) · y salmón entero</div></li>
+        <li class="item"><div class="es">Bacalao / cod</div><div class="en">Cod Loins / Fillets</div></li>
+        <li class="item"><div class="es">Lenguado / gray sole</div><div class="en">Gray Sole, whole</div></li>
+      </ul>
+    </div>
+
+    <div class="group"><h3>Pulpo y Calamar</h3>
+      <ul class="items">
+        <li class="item star"><div class="es">Pulpo entero limpio <span class="tag">★</span></div><div class="en">Whole Cleaned Octopus · 2/4, 24/40</div></li>
+        <li class="item star"><div class="es">Pulpo baby <span class="tag">★</span></div><div class="en">Baby Octopus · 5/15, 16/25, 26/40</div></li>
+        <li class="item"><div class="es">Pulpo cocido</div><div class="en">Cooked Octopus (Pulpo Cocido)</div></li>
+        <li class="item star"><div class="es">Tubo de calamar <span class="tag">★</span></div><div class="en">Squid Tube · U5, 21/40, 400/600</div></li>
+        <li class="item star"><div class="es">Calamar entero limpio <span class="tag">★</span></div><div class="en">Whole Cleaned Squid · 11/20, U10</div></li>
+        <li class="item star"><div class="es">Anillos y tentáculos de calamar <span class="tag">★</span></div><div class="en">Squid Rings &amp; Tentacles</div></li>
+        <li class="item"><div class="es">Calamar California</div><div class="en">California Squid · 2.2-3 lb</div></li>
+        <li class="item"><div class="es">Sepia entera (jibia)</div><div class="en">Whole Cuttlefish · 500-1000</div></li>
+      </ul>
+    </div>
+
+    <div class="group"><h3>Jaiba y Cangrejo</h3>
+      <ul class="items">
+        <li class="item star"><div class="es">Jaiba azul entera <span class="tag">★</span></div><div class="en">Whole Blue Crab (Mexico)</div></li>
+        <li class="item star"><div class="es">Jaiba azul limpia (sin concha) <span class="tag">★</span></div><div class="en">Blue Swimming Crab, cleaned · 5/7, 7/9</div></li>
+        <li class="item star"><div class="es">Acamaya entera cocida <span class="tag">★</span></div><div class="en">Whole Crawfish, cooked · 6/8, 10/15, 16/22, U10</div></li>
+        <li class="item"><div class="es">Carne de acamaya</div><div class="en">Crawfish Tail Meat</div></li>
+        <li class="item"><div class="es">Patas de cangrejo nieve</div><div class="en">Snow Crab Legs · 5/8, 8/10, U10</div></li>
+        <li class="item"><div class="es">Cangrejo de concha suave</div><div class="en">Soft Shell Crab · 12pc, 14pc, 18pc</div></li>
+        <li class="item"><div class="es">Langostino (carne)</div><div class="en">Langostino Lobster · 8oz</div></li>
+      </ul>
+    </div>
+
+    <div class="group"><h3>Almejas, Mejillón, Ostión, Callo y Langosta</h3>
+      <ul class="items">
+        <li class="item star"><div class="es">Almeja con concha <span class="tag">★</span></div><div class="en">Short Neck / White Clam · 2 lb, 11/20</div></li>
+        <li class="item star"><div class="es">Mejillón con concha (negro / verde) <span class="tag">★</span></div><div class="en">Black / Green Mussels (NZ half shell)</div></li>
+        <li class="item"><div class="es">Carne de mejillón</div><div class="en">Mussel Meat · 8oz</div></li>
+        <li class="item star"><div class="es">Ostión <span class="tag">★</span></div><div class="en">Oyster · 8oz–3lb; media concha 144 pz</div></li>
+        <li class="item star"><div class="es">Callo / vieira (scallop) <span class="tag">★</span></div><div class="en">Scallops IQF · U10, 10/20, 20/30, 30/40, 60/80, 80/120</div></li>
+        <li class="item star"><div class="es">Cola de langosta <span class="tag">★</span></div><div class="en">Lobster Tail · 3-4oz, 5-6oz, 8oz</div></li>
+        <li class="item"><div class="es">Abulón con concha</div><div class="en">Red Abalone Shell-On · 2.2 lb</div></li>
+        <li class="item"><div class="es">Caracol (apple snail)</div><div class="en">Cooked Apple Snail Meat</div></li>
+        <li class="item"><div class="es">Erizo de mar</div><div class="en">Sea Urchin</div></li>
+      </ul>
+    </div>
+
+    <div class="group"><h3>Surimi e Imitación</h3>
+      <ul class="items">
+        <li class="item"><div class="es">Surimi / imitación de cangrejo (barritas)</div><div class="en">Imitation Crab Stick / Kanikama</div></li>
+        <li class="item"><div class="es">Surimi rallado (estilo sushi)</div><div class="en">Kanikama Shredded</div></li>
+        <li class="item"><div class="es">Carne de cangrejo imitación (hojuela)</div><div class="en">Imitation Crab Flake</div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== CARNES ===== -->
+  <section class="cat" id="carnes">
+    <div class="cat-head"><span class="cat-emoji">🥩</span><h2>Carnes</h2></div>
+    <p class="cat-note">❄️ Carnes <strong>congeladas</strong> — res, puerco, pollo y chivo. 🔪 Hacemos <strong>cortes especiales (Special Cut)</strong> a la medida de tu restaurante.</p>
+
+    <div class="group"><h3>Res</h3>
+      <ul class="items">
+        <li class="item star"><div class="es">Falda / arrachera <span class="tag">★</span></div><div class="en">Beef Flank / Rough Flank</div></li>
+        <li class="item star"><div class="es">Pecho de res (brisket) <span class="tag">★</span></div><div class="en">Beef Brisket (entero, flat, point)</div></li>
+        <li class="item star"><div class="es">Costilla de res <span class="tag">★</span></div><div class="en">Beef Short Ribs / Back Ribs</div></li>
+        <li class="item star"><div class="es">Pancita / callo (para menudo) <span class="tag">★</span></div><div class="en">Honeycomb Beef Tripe / Omasum (libro)</div></li>
+        <li class="item star"><div class="es">Cachete de res (barbacoa) <span class="tag">★</span></div><div class="en">Beef Cheek Meat</div></li>
+        <li class="item star"><div class="es">Lengua de res <span class="tag">★</span></div><div class="en">Beef Tongue</div></li>
+        <li class="item star"><div class="es">Chambarete / chamberete (shank) <span class="tag">★</span></div><div class="en">Beef Shank (bone-in / boneless)</div></li>
+        <li class="item star"><div class="es">Cola de res (oxtail) <span class="tag">★</span></div><div class="en">Cow Oxtail</div></li>
+        <li class="item"><div class="es">Patas de res</div><div class="en">Beef Feet</div></li>
+        <li class="item"><div class="es">Cabeza de res</div><div class="en">Whole Beef Head</div></li>
+        <li class="item"><div class="es">Espinazo / hueso con tuétano</div><div class="en">Beef Neck / Femur (marrow) Bones</div></li>
+        <li class="item star"><div class="es">Bistec / milanesa (eye &amp; top round) <span class="tag">★</span></div><div class="en">Beef Eye Round / Round</div></li>
+        <li class="item"><div class="es">Carne para guisar</div><div class="en">Beef Stew Meat</div></li>
+        <li class="item"><div class="es">Cortes premium (ribeye, NY, filete)</div><div class="en">Ribeye · Strip Loin · Tenderloin</div></li>
+      </ul>
+    </div>
+
+    <div class="group"><h3>Puerco</h3>
+      <ul class="items">
+        <li class="item star"><div class="es">Espaldilla / cabeza de lomo (carnitas) <span class="tag">★</span></div><div class="en">Pork Shoulder / Butt (bone-in &amp; boneless)</div></li>
+        <li class="item star"><div class="es">Costilla de puerco <span class="tag">★</span></div><div class="en">Spareribs · St. Louis · Baby Back · Country</div></li>
+        <li class="item star"><div class="es">Panza de puerco (tocino fresco) <span class="tag">★</span></div><div class="en">Pork Belly (entera / rebanada)</div></li>
+        <li class="item star"><div class="es">Cuero de cerdo (para chicharrón) <span class="tag">★</span></div><div class="en">Pork Skin / Rind</div></li>
+        <li class="item star"><div class="es">Carne molida de puerco <span class="tag">★</span></div><div class="en">Ground Pork (fina / gruesa)</div></li>
+        <li class="item star"><div class="es">Patas / manitas de puerco <span class="tag">★</span></div><div class="en">Pork Feet (toes-on)</div></li>
+        <li class="item star"><div class="es">Chamorro de puerco (hock) <span class="tag">★</span></div><div class="en">Pork Hocks</div></li>
+        <li class="item"><div class="es">Lomo / chuleta de puerco</div><div class="en">Pork Loin / Chops</div></li>
+        <li class="item"><div class="es">Buche de puerco</div><div class="en">Pork Stomach</div></li>
+        <li class="item"><div class="es">Orejas / cola de puerco</div><div class="en">Pork Ears / Tails</div></li>
+        <li class="item"><div class="es">Cabeza de cerdo</div><div class="en">Pig Head</div></li>
+        <li class="item"><div class="es">Hígado de puerco</div><div class="en">Pork Liver</div></li>
+        <li class="item"><div class="es">Sangre (para moronga)</div><div class="en">Pork Blood</div></li>
+        <li class="item"><div class="es">Huesos de puerco (para caldo)</div><div class="en">Pork Soup / Femur Bones</div></li>
+      </ul>
+    </div>
+
+    <div class="group"><h3>Pollo y Aves</h3>
+      <ul class="items">
+        <li class="item star"><div class="es">Pollo entero (halal disponible) <span class="tag">★</span></div><div class="en">Whole Chicken</div></li>
+        <li class="item star"><div class="es">Pierna y muslo (cuartos) <span class="tag">★</span></div><div class="en">Chicken Leg Quarters</div></li>
+        <li class="item star"><div class="es">Muslo de pollo <span class="tag">★</span></div><div class="en">Chicken Thigh (con / sin hueso)</div></li>
+        <li class="item star"><div class="es">Pechuga de pollo <span class="tag">★</span></div><div class="en">Boneless Skinless Breast</div></li>
+        <li class="item star"><div class="es">Pierna de pollo (drumstick) <span class="tag">★</span></div><div class="en">Chicken Drumsticks</div></li>
+        <li class="item star"><div class="es">Alitas de pollo <span class="tag">★</span></div><div class="en">Chicken Wings (whole / party)</div></li>
+        <li class="item"><div class="es">Pollo en tiras (para freír)</div><div class="en">Chicken Stir-Fry Strips</div></li>
+        <li class="item"><div class="es">Molleja de pollo</div><div class="en">Chicken Gizzard</div></li>
+        <li class="item"><div class="es">Corazón de pollo</div><div class="en">Chicken Hearts</div></li>
+        <li class="item"><div class="es">Patas de pollo</div><div class="en">Chicken Feet / Paws</div></li>
+        <li class="item"><div class="es">Gallina (para caldo)</div><div class="en">Stewing Hen</div></li>
+        <li class="item"><div class="es">Codorniz</div><div class="en">Whole Quail</div></li>
+        <li class="item"><div class="es">Pavo (alas, cuello, molleja)</div><div class="en">Turkey Wings / Neck / Gizzard</div></li>
+      </ul>
+    </div>
+
+    <div class="group"><h3>Chivo y Cordero · para birria y cabrito</h3>
+      <ul class="items">
+        <li class="item star"><div class="es">Chivo en trozos con hueso <span class="tag">★</span></div><div class="en">Goat Cubes Bone-In (skin-on / skinless)</div></li>
+        <li class="item star"><div class="es">Chivo entero / 6 cortes <span class="tag">★</span></div><div class="en">Whole Goat / 6-Way Cut</div></li>
+        <li class="item"><div class="es">Cabeza de chivo</div><div class="en">Goat Heads</div></li>
+        <li class="item"><div class="es">Patas de chivo</div><div class="en">Goat Feet</div></li>
+        <li class="item"><div class="es">Vísceras de chivo (hígado, riñón, panza)</div><div class="en">Goat Liver / Kidney / Tripe</div></li>
+        <li class="item star"><div class="es">Pierna / espaldilla de cordero <span class="tag">★</span></div><div class="en">Lamb Legs / Shoulder (bone-in / boneless)</div></li>
+        <li class="item"><div class="es">Chuleta de cordero</div><div class="en">Lamb Chops</div></li>
+        <li class="item"><div class="es">Chamorro de cordero</div><div class="en">Lamb Foreshank</div></li>
+        <li class="item"><div class="es">Conejo</div><div class="en">Rabbit (whole)</div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== FRUTAS Y VERDURAS ===== -->
+  <section class="cat" id="frutas">
+    <div class="cat-head"><span class="cat-emoji">🥬</span><h2>Frutas y Verduras</h2></div>
+    <p class="cat-note">🥬 Chiles, aguacate, cilantro, limón, tomatillo y más — <strong>producto fresco</strong> para tu cocina.</p>
+
+    <div class="group"><h3>Chiles y Pimientos</h3>
+      <ul class="items">
+        <li class="item star"><div class="es">Jalapeño <span class="tag">★</span></div><div class="en">Jalapeño</div></li>
+        <li class="item star"><div class="es">Serrano <span class="tag">★</span></div><div class="en">Serrano</div></li>
+        <li class="item star"><div class="es">Habanero <span class="tag">★</span></div><div class="en">Habanero</div></li>
+        <li class="item"><div class="es">Chile Fresno rojo</div><div class="en">Red Fresno Chili</div></li>
+        <li class="item"><div class="es">Pimiento verde / rojo / amarillo</div><div class="en">Green / Red / Yellow Bell Pepper</div></li>
+      </ul>
+    </div>
+
+    <div class="group"><h3>Verduras</h3>
+      <ul class="items">
+        <li class="item star"><div class="es">Aguacate (Hass) <span class="tag">★</span></div><div class="en">Avocado · 48ct, 60ct</div></li>
+        <li class="item star"><div class="es">Tomatillo (fresco) <span class="tag">★</span></div><div class="en">Fresh Tomatillo</div></li>
+        <li class="item star"><div class="es">Tomate Roma / bola <span class="tag">★</span></div><div class="en">Roma / Round Tomatoes</div></li>
+        <li class="item star"><div class="es">Cilantro <span class="tag">★</span></div><div class="en">Cilantro</div></li>
+        <li class="item"><div class="es">Hierbabuena / menta</div><div class="en">Fresh Mint</div></li>
+        <li class="item star"><div class="es">Cebolla blanca / morada / amarilla <span class="tag">★</span></div><div class="en">White / Red / Yellow Onion</div></li>
+        <li class="item"><div class="es">Cebolla verde / cebollín</div><div class="en">Green Onion</div></li>
+        <li class="item star"><div class="es">Ajo (entero / pelado) <span class="tag">★</span></div><div class="en">Garlic / Peeled Garlic</div></li>
+        <li class="item star"><div class="es">Nopal / cactus <span class="tag">★</span></div><div class="en">Cactus / Nopal</div></li>
+        <li class="item"><div class="es">Chayote</div><div class="en">Chayote</div></li>
+        <li class="item"><div class="es">Calabaza (acorn, kabocha)</div><div class="en">Squash</div></li>
+        <li class="item"><div class="es">Elote fresco</div><div class="en">Fresh Corn</div></li>
+        <li class="item"><div class="es">Zanahoria</div><div class="en">Carrot</div></li>
+        <li class="item"><div class="es">Pepino</div><div class="en">Cucumber</div></li>
+        <li class="item"><div class="es">Lechuga</div><div class="en">Lettuce</div></li>
+        <li class="item"><div class="es">Rábano</div><div class="en">Radish</div></li>
+        <li class="item"><div class="es">Repollo / col</div><div class="en">Cabbage</div></li>
+      </ul>
+    </div>
+
+    <div class="group"><h3>Tubérculos</h3>
+      <ul class="items">
+        <li class="item star"><div class="es">Papa (Idaho, roja, russet) <span class="tag">★</span></div><div class="en">Potato</div></li>
+        <li class="item star"><div class="es">Yuca fresca <span class="tag">★</span></div><div class="en">Fresh Yuca Root</div></li>
+        <li class="item"><div class="es">Camote / batata</div><div class="en">Sweet Potato</div></li>
+        <li class="item"><div class="es">Plátano macho</div><div class="en">Plantain</div></li>
+      </ul>
+    </div>
+
+    <div class="group"><h3>Frutas</h3>
+      <ul class="items">
+        <li class="item star"><div class="es">Limón verde (lima) <span class="tag">★</span></div><div class="en">Lime · 150ct, 200ct, 40 lb</div></li>
+        <li class="item"><div class="es">Limón amarillo</div><div class="en">Lemon · 95ct, 140ct</div></li>
+        <li class="item star"><div class="es">Mango (Ataulfo) <span class="tag">★</span></div><div class="en">Mango Ataulfo</div></li>
+        <li class="item"><div class="es">Piña</div><div class="en">Pineapple</div></li>
+        <li class="item"><div class="es">Plátano / banana</div><div class="en">Banana</div></li>
+        <li class="item"><div class="es">Papaya</div><div class="en">Papaya (verde / amarilla)</div></li>
+        <li class="item"><div class="es">Guayaba</div><div class="en">Guava (rosa / blanca)</div></li>
+        <li class="item"><div class="es">Tamarindo fresco</div><div class="en">Fresh Tamarind</div></li>
+        <li class="item"><div class="es">Coco</div><div class="en">Young Coconut</div></li>
+        <li class="item"><div class="es">Toronja</div><div class="en">Grapefruit</div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== ABARROTES ===== -->
+  <section class="cat" id="abarrotes">
+    <div class="cat-head"><span class="cat-emoji">🌽</span><h2>Abarrotes</h2></div>
+    <p class="cat-note">🌽 Selección de abarrotes para cocina mexicana y centroamericana — tortillas, frijol, chiles secos, arroz, aceite y sazón.</p>
+
+    <div class="group"><h3>Tortillas y Tostadas</h3>
+      <ul class="items">
+        <li class="item star"><div class="es">Tortilla de maíz <span class="tag">★</span></div><div class="en">Corn Tortillas</div></li>
+        <li class="item star"><div class="es">Tortilla de harina <span class="tag">★</span></div><div class="en">Flour Tortillas (taco / fajita / burrito)</div></li>
+        <li class="item"><div class="es">Tostadas</div><div class="en">Tostadas</div></li>
+        <li class="item"><div class="es">Totopos / tortilla chips</div><div class="en">Tortilla Chips</div></li>
+      </ul>
+    </div>
+
+    <div class="group"><h3>Frijoles y Maíz</h3>
+      <ul class="items">
+        <li class="item star"><div class="es">Frijol pinto (lata) <span class="tag">★</span></div><div class="en">Whole Pinto Beans</div></li>
+        <li class="item star"><div class="es">Frijoles refritos <span class="tag">★</span></div><div class="en">Refried Beans (negro / rojo / pinto)</div></li>
+        <li class="item"><div class="es">Frijol pinto / negro (seco)</div><div class="en">Dry Pinto / Black Beans</div></li>
+        <li class="item star"><div class="es">Maíz pozolero (hominy) <span class="tag">★</span></div><div class="en">White Hominy</div></li>
+      </ul>
+    </div>
+
+    <div class="group"><h3>Chiles Secos y en Lata</h3>
+      <ul class="items">
+        <li class="item star"><div class="es">Chile guajillo <span class="tag">★</span></div><div class="en">Guajillo (3oz – 25 lb)</div></li>
+        <li class="item"><div class="es">Chile pasilla</div><div class="en">Pasilla</div></li>
+        <li class="item"><div class="es">Chile morita</div><div class="en">Morita</div></li>
+        <li class="item"><div class="es">Chile de árbol (seco)</div><div class="en">Dried Chile de Árbol</div></li>
+        <li class="item star"><div class="es">Chile chipotle (lata) <span class="tag">★</span></div><div class="en">Chipotle Pepper</div></li>
+        <li class="item star"><div class="es">Jalapeño / serrano en lata <span class="tag">★</span></div><div class="en">Canned Jalapeño / Serrano</div></li>
+        <li class="item star"><div class="es">Tomatillo (lata, food service) <span class="tag">★</span></div><div class="en">Tomatillos</div></li>
+      </ul>
+    </div>
+
+    <div class="group"><h3>Arroz y Aceite</h3>
+      <ul class="items">
+        <li class="item star"><div class="es">Arroz grano largo <span class="tag">★</span></div><div class="en">Long Grain Rice · 50 / 100 lb</div></li>
+        <li class="item"><div class="es">Arroz calrose</div><div class="en">Calrose Rice · 50 lb</div></li>
+        <li class="item star"><div class="es">Aceite vegetal (food service) <span class="tag">★</span></div><div class="en">Vegetable / Soybean Oil · 35 lb</div></li>
+        <li class="item"><div class="es">Aceite de soya</div><div class="en">Soybean Oil · 17.2 L</div></li>
+        <li class="item"><div class="es">Manteca de cerdo</div><div class="en">Lard · 50 lb</div></li>
+      </ul>
+    </div>
+
+    <div class="group"><h3>Sazón y Especias</h3>
+      <ul class="items">
+        <li class="item star"><div class="es">Comino <span class="tag">★</span></div><div class="en">Cumin (molido / entero)</div></li>
+        <li class="item star"><div class="es">Orégano <span class="tag">★</span></div><div class="en">Oregano</div></li>
+        <li class="item"><div class="es">Hoja de laurel</div><div class="en">Bay Leaf</div></li>
+        <li class="item star"><div class="es">Achiote / sazón <span class="tag">★</span></div><div class="en">Achiote / Sazón (Goya, M.Lycha)</div></li>
+      </ul>
+    </div>
+
+    <div class="group"><h3>Aguas Frescas y Postres</h3>
+      <ul class="items">
+        <li class="item"><div class="es">Flor de Jamaica</div><div class="en">Hibiscus</div></li>
+        <li class="item"><div class="es">Tamarindo (concentrado / pasta)</div><div class="en">Tamarind Concentrate / Paste</div></li>
+        <li class="item"><div class="es">Piloncillo</div><div class="en">Piloncillo</div></li>
+        <li class="item"><div class="es">Horchata (mezcla)</div><div class="en">Horchata Mix</div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== CONGELADOS ===== -->
+  <section class="cat" id="congelados">
+    <div class="cat-head"><span class="cat-emoji">❄️</span><h2>Congelados</h2></div>
+    <p class="cat-note">Productos congelados de apoyo.</p>
+    <div class="group"><h3>Congelados</h3>
+      <ul class="items">
+        <li class="item"><div class="es">Yuca congelada</div><div class="en">Frozen Cassava</div></li>
+        <li class="item"><div class="es">Elote dulce congelado</div><div class="en">Frozen Sweet Corn</div></li>
+      </ul>
+    </div>
+    <p class="cat-note" style="margin-top:18px;">¿No ves un producto? <strong>Pregúntanos</strong> — manejamos miles de artículos y lo conseguimos para ti.</p>
+  </section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="foot-inner">
+    <p class="brand">Shangha<span class="i-wrap">i<svg class="leaf" viewBox="0 0 32 32" fill="none"><path d="M16,2 C22,6 26,14 24,22 C22,18 18,14 16,12 C14,14 10,18 8,22 C6,14 10,6 16,2Z" fill="#4CAF50"/></svg></span></p>
+    <p class="brand-sub" style="color:#cfcfcf;">Wholesale</p>
+    <a class="foot-call" id="foot-call" href="#">📞 <span id="foot-phone"></span></a>
+    <p class="foot-line" id="foot-hours"></p>
+    <p class="foot-line" id="foot-addr"></p>
+    <p class="foot-line">🚚 Entrega a domicilio para restaurantes en Minnesota · 🔪 Cortes especiales · 💲 Precios negociables</p>
+    <p class="foot-note">Mariscos y carnes congelados. Precios y disponibilidad por teléfono. Imágenes ilustrativas. © Shanghai Wholesale.</p>
+  </div>
+</footer>
+
+<!-- ================= MOBILE CALL BAR ================= -->
+<div class="callbar">
+  <a class="btn btn-call" id="bar-call" href="#">📞 Llamar para ordenar</a>
+</div>
+
+<script>
+/* =======================================================================
+   CONFIG — EDITA AQUÍ / 在这里改联系方式 (只改这一处即可)
+   ======================================================================= */
+const CONFIG = {
+  phone:      "612-884-8880",          // 真实电话 / phone
+  phoneTel:   "+16128848880",          // tel: 拨号格式
+  hours:      "Lun a Dom · 8am–7pm",   // 营业时间 (周一至周日 8-19)
+  address:    "640 Prior Avenue N, St Paul, MN 55104" // 地址
+};
+/* ===================================================================== */
+
+(function(){
+  const tel = "tel:" + CONFIG.phoneTel;
+  ["cta-call","bar-call","foot-call"].forEach(id=>{var el=document.getElementById(id); if(el) el.href=tel;});
+  document.getElementById("hero-phone").textContent = CONFIG.phone;
+  document.getElementById("foot-phone").textContent = CONFIG.phone;
+  document.getElementById("hours").textContent = "🕒 " + CONFIG.hours;
+  document.getElementById("hero-addr").textContent = "📍 " + CONFIG.address;
+  document.getElementById("foot-hours").textContent = "🕒 " + CONFIG.hours;
+  document.getElementById("foot-addr").textContent = "📍 " + CONFIG.address;
+})();
+</script>
+</body>
+</html>
